@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кира Толкачёва — бизнес-аналитик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body id="top">
+  <div class="progress" id="progress"></div>
+
+  <!-- ================= СЕКЦИЯ 1 — ГЛАВНЫЙ ЭКРАН ================= -->
+  <section class="hero">
+    <div class="dots" data-count="12" data-palette="light"></div>
+    <header class="top">
+      <a class="logo" href="#top"><span class="star">✦</span> Кира Толкачёва</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="mainNav" aria-label="Главная навигация">
+        <a href="#top">Обо мне</a>
+        <a href="#achievements">Мои достижения</a>
+        <a href="#tech">Технологии</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+    </header>
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" fill="none"/>
+        <text font-size="11" font-weight="700" fill="currentColor">
+          <textPath href="#circ" textLength="272" lengthAdjust="spacing">ДАННЫЕ • ПРОЦЕССЫ • РЕШЕНИЯ • ВЫВОДЫ • </textPath>
+        </text>
+        <circle class="badge-core" cx="60" cy="60" r="20"/>
+        <text x="60" y="69" text-anchor="middle" font-size="26" fill="currentColor">✦</text>
+      </svg>
+    </div>
+    <div class="hero-text">
+      <span class="tag">✦ бизнес-аналитика · данные · процессы</span>
+      <h1>
+        <span class="hello">Привет!</span>
+        <span class="name">Я Кира Толкачёва —</span>
+        <em>будущий бизнес-аналитик</em>
+      </h1>
+      <h2>Превращаю данные и процессы<br>в понятные решения ♡</h2>
+      <p>Учусь анализировать данные, описывать бизнес-процессы и находить точки роста.</p>
+      <div class="buttons">
+        <a class="btn btn-main" href="#achievements">Мои достижения ↓</a>
+      </div>
+    </div>
+    <figure class="hero-image">
+      <div class="photo-frame">
+        <img class="photo" src="kira.jpg"
+             alt="Кира Толкачёва в солнечных очках на фоне ромашкового поля"
+             width="853" height="1280">
+      </div>
+      <span class="chip">▂▄▆ Данные<br>→ Выводы ✦</span>
+      <span class="spark s1">✦</span>
+      <span class="spark s2">✦</span>
+    </figure>
+  </section>
+
+  <!-- ================= СЕКЦИЯ 2 — «МОИ ДОСТИЖЕНИЯ» ================= -->
+  <section class="achievements" id="achievements">
+    <div class="dots" data-count="12" data-palette="light"></div>
+    <div class="container">
+      <span class="pill reveal">✦ Мои достижения</span>
+      <h2 class="reveal">Мои <em>достижения</em></h2>
+      <p class="subtitle reveal">Учебные проекты, которыми я горжусь</p>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <img src="research.svg" alt="Иллюстрация: дашборд с лупой" width="400" height="260">
+          <h3>Научная работа об ИИ в бизнесе</h3>
+          <p>Исследовала, какие бизнес-процессы и функции персонала можно передать искусственному интеллекту, на примере международного банка.</p>
+          <a class="card-btn" href="#">Подробнее →</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <img src="model.svg" alt="Иллюстрация: монеты и стрелка роста" width="400" height="260">
+          <h3>Моделирование инвестиций</h3>
+          <p>Строю имитационную модель инвестиционного проекта в Excel: макрос, расчёт чистой приведённой стоимости и реальный кейс.</p>
+          <a class="card-btn" href="#">Подробнее →</a>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <img src="database.svg" alt="Иллюстрация: база данных и шестерёнка" width="400" height="260">
+          <h3>Проектирование баз данных</h3>
+          <p>Разрабатывала структуры баз данных: ER-модели, JSON-схемы и запросы в Access.</p>
+          <a class="card-btn" href="#">Подробнее →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="project-dialog" id="projectDialog">
+    <button class="project-dialog-close" id="projectDialogClose" type="button" aria-label="Закрыть">×</button>
+    <span class="pill">✦ Учебный проект</span>
+    <h3 id="projectDialogTitle"></h3>
+    <p id="projectDialogText"></p>
+  </dialog>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>БИЗНЕС-АНАЛИТИКА ✦ ДАННЫЕ ✦ ПРОЦЕССЫ ✦ ВЫВОДЫ ✦ МОДЕЛИ ✦ РЕШЕНИЯ ✦ </span>
+      <span>БИЗНЕС-АНАЛИТИКА ✦ ДАННЫЕ ✦ ПРОЦЕССЫ ✦ ВЫВОДЫ ✦ МОДЕЛИ ✦ РЕШЕНИЯ ✦ </span>
+    </div>
+  </div>
+
+  <!-- ================= СЕКЦИЯ 3 — «ТЕХНОЛОГИИ» — КАРУСЕЛЬ =================
+       Вместо сетки — 3D-карусель: активная карточка по центру, соседние уходят вглубь.
+       Листается сама, стрелками, свайпом, клавишами ← → и точками внизу (скрипт, пункт 6) -->
+  <section class="tech-section" id="tech">
+    <div class="dots" data-count="18" data-palette="dark"></div>
+    <div class="container">
+      <span class="pill reveal">✦ Мой инструментарий</span>
+      <h2 class="reveal">Технологии, <em>которыми я владею</em></h2>
+      <p class="subtitle reveal">Листайте карточки — стрелками, свайпом или точками</p>
+
+      <div class="tech-carousel reveal" tabindex="0">
+        <!-- Сцена: все карточки лежат друг на друге, скрипт расставляет их в 3D -->
+        <div class="tech-stage">
+          <article class="tech">
+            <div class="tech-head"><div class="mono">XL</div><span class="tech-num"></span></div>
+            <h3>Microsoft Excel</h3>
+            <p>Считаю модели в Excel: оптимизация через «Поиск решения», имитационное моделирование и макросы.</p>
+            <div class="tags"><span>формулы</span><span>Поиск решения</span><span>макросы</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">Ac</div><span class="tech-num"></span></div>
+            <h3>Microsoft Access</h3>
+            <p>Создаю таблицы и связи, строю запросы выборки и параметрические запросы.</p>
+            <div class="tags"><span>запросы</span><span>таблицы</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">Vi</div><span class="tech-num"></span></div>
+            <h3>Microsoft Visio</h3>
+            <p>Рисую ER-диаграммы и схемы бизнес-процессов в нотации EPC.</p>
+            <div class="tags"><span>ER</span><span>EPC</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">&lt;/&gt;</div><span class="tech-num"></span></div>
+            <h3>HTML и CSS</h3>
+            <p>Верстаю адаптивные страницы: Flexbox, Grid, медиазапросы. Этот сайт сделан именно так.</p>
+            <div class="tags"><span>Flexbox</span><span>Grid</span><span>@media</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">{ }</div><span class="tech-num"></span></div>
+            <h3>JSON и PlantUML</h3>
+            <p>Проектирую структуру NoSQL-баз в формате JSON и описываю её диаграммами.</p>
+            <div class="tags"><span>NoSQL</span><span>диаграммы</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">.*</div><span class="tech-num"></span></div>
+            <h3>Регулярные выражения</h3>
+            <p>Нахожу и извлекаю данные по шаблонам в Excel и Word.</p>
+            <div class="tags"><span>RegExp</span><span>шаблоны</span></div>
+          </article>
+          <article class="tech">
+            <div class="tech-head"><div class="mono">Git</div><span class="tech-num"></span></div>
+            <h3>GitHub Pages</h3>
+            <p>Публикую сайты в интернете прямо из репозитория.</p>
+            <div class="tags"><span>GitHub</span><span>хостинг</span></div>
+          </article>
+        </div>
+        <!-- Управление: стрелки и точки (точки создаёт скрипт) -->
+        <div class="tech-controls">
+          <button class="arrow prev" aria-label="Назад">←</button>
+          <div class="tech-dots"></div>
+          <button class="arrow next" aria-label="Вперёд">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= БАННЕР КОНТАКТОВ ================= -->
+  <section class="contact-wrap">
+    <div class="container">
+      <div class="contact reveal" id="contacts">
+        <span class="heart">♡</span>
+        <div class="contact-text">
+          <h3>Давайте создадим что-то классное вместе!</h3>
+          <p>Свяжитесь со мной, и я с радостью расскажу больше о себе и своих проектах ♡</p>
+        </div>
+        <a class="btn btn-main" href="https://t.me/ttkirrra" target="_blank" rel="noopener">Написать мне ↗</a>
+        <img class="cup" src="cup.svg" alt="Иллюстрация: стаканчик кофе" width="160" height="200">
+      </div>
+      <p class="copy">© 2026 Кира Толкачёва</p>
+    </div>
+  </section>
+
+  <script>
+    /* 1) Плавное появление блоков при прокрутке */
+    const reveals = document.querySelectorAll(".reveal");
+    document.querySelectorAll(".cards").forEach(group => {
+      group.querySelectorAll(".reveal").forEach((el, i) => el.style.setProperty("--i", i));
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => io.observe(el));
+
+    /* 2) Подсветка-«прожектор» на карточках технологий */
+    document.querySelectorAll(".tech").forEach(card => {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--x", (e.clientX - r.left) + "px");
+        card.style.setProperty("--y", (e.clientY - r.top) + "px");
+      });
+    });
+
+    /* 3) Лёгкий 3D-наклон фото вслед за мышью */
+    const hero = document.querySelector(".hero");
+    const photo = document.querySelector(".hero-image");
+    hero.addEventListener("pointermove", e => {
+      const r = photo.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+      const y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+      photo.style.setProperty("--ry", (x * 14) + "deg");
+      photo.style.setProperty("--rx", (-y * 14) + "deg");
+    });
+    hero.addEventListener("pointerleave", () => {
+      photo.style.setProperty("--ry", "0deg");
+      photo.style.setProperty("--rx", "0deg");
+    });
+
+    /* 4) Крапинки */
+    const palettes = {
+      light: ["#e2eaa0", "#b79be0", "#ffe0b3", "#700143"],
+      dark:  ["#e2eaa0", "#ffe0b3", "#b79be0"]
+    };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    document.querySelectorAll(".dots").forEach(box => {
+      const colors = palettes[box.dataset.palette];
+      for (let i = 0; i < +box.dataset.count; i++) {
+        const dot = document.createElement("span");
+        dot.style.left = rnd(1, 98) + "%";
+        dot.style.top = rnd(2, 96) + "%";
+        dot.style.setProperty("--size", rnd(8, 24) + "px");
+        dot.style.setProperty("--c", colors[Math.floor(rnd(0, colors.length))]);
+        dot.style.setProperty("--d", rnd(8, 40));
+        dot.style.setProperty("--dur", rnd(7, 15) + "s");
+        dot.style.setProperty("--delay", -rnd(0, 12) + "s");
+        dot.style.setProperty("--ax", rnd(-24, 24) + "px");
+        dot.style.setProperty("--ay", rnd(-34, 34) + "px");
+        box.appendChild(dot);
+      }
+    });
+    addEventListener("pointermove", e => {
+      const root = document.documentElement.style;
+      root.setProperty("--mx", ((e.clientX / innerWidth) - 0.5) * 2);
+      root.setProperty("--my", ((e.clientY / innerHeight) - 0.5) * 2);
+    });
+
+    /* 5) Полоска прогресса прокрутки */
+    const bar = document.getElementById("progress");
+    addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+    }, { passive: true });
+
+    /* 6) КАРУСЕЛЬ НАВЫКОВ.
+          active — номер карточки по центру. Для каждой карточки считаем offset — насколько она
+          левее/правее центра (-3…3), и по нему задаём сдвиг, глубину, поворот и прозрачность.
+          Каждые 3,8 с карусель листается сама; при наведении мыши — пауза */
+    const carousel = document.querySelector(".tech-carousel");
+    const slides = [...carousel.querySelectorAll(".tech")];
+    const dotsBox = carousel.querySelector(".tech-dots");
+    const total = slides.length;
+    const DELAY = 3800;
+    let active = 0, timer = null;
+
+    slides.forEach((s, i) => {
+      s.querySelector(".tech-num").textContent =
+        String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", s.querySelector("h3").textContent);
+      b.addEventListener("click", () => { active = i; render(); restart(); });
+      dotsBox.appendChild(b);
+      s.addEventListener("click", () => { if (i !== active) { active = i; render(); restart(); } });
+    });
+    const dotBtns = [...dotsBox.children];
+
+    function render() {
+      slides.forEach((s, i) => {
+        let off = i - active;
+        if (off > total / 2) off -= total;     // карусель замкнута по кругу
+        if (off < -total / 2) off += total;
+        const abs = Math.abs(off);
+        s.style.transform =
+          `translateX(calc(-50% + ${off * 58}%)) translateZ(${-abs * 120}px) rotateY(${-off * 22}deg) scale(${1 - abs * 0.08})`;
+        s.style.zIndex = 10 - abs;
+        s.style.opacity = abs > 2 ? 0 : 1 - abs * 0.28;
+        s.style.pointerEvents = abs > 2 ? "none" : "auto";
+        s.classList.toggle("is-active", off === 0);
+      });
+      dotBtns.forEach((d, i) => {
+        d.classList.remove("on");
+        if (i === active) { void d.offsetWidth; d.classList.add("on"); }  // перезапуск анимации заполнения
+      });
+    }
+    const go = d => { active = (active + d + total) % total; render(); };
+    function restart() { clearInterval(timer); timer = setInterval(() => go(1), DELAY); carousel.classList.remove("paused"); }
+
+    carousel.querySelector(".prev").addEventListener("click", () => { go(-1); restart(); });
+    carousel.querySelector(".next").addEventListener("click", () => { go(1); restart(); });
+    carousel.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { go(1); restart(); }
+      if (e.key === "ArrowLeft") { go(-1); restart(); }
+    });
+    carousel.addEventListener("mouseenter", () => { clearInterval(timer); carousel.classList.add("paused"); });
+    carousel.addEventListener("mouseleave", restart);
+
+    // Свайп пальцем / мышью
+    let startX = null;
+    const stage = carousel.querySelector(".tech-stage");
+    stage.addEventListener("pointerdown", e => startX = e.clientX);
+    stage.addEventListener("pointerup", e => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? 1 : -1); restart(); }
+      startX = null;
+    });
+
+    render();
+    restart();
+  </script>
+
+  <script>
+    // 7) Обработчики интерактивных элементов: меню, кнопки карточек и диалог
+    (() => {
+      const menuToggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      menuToggle.addEventListener('click', () => {
+        const opened = nav.classList.toggle('nav-open');
+        menuToggle.classList.toggle('is-open', opened);
+        menuToggle.setAttribute('aria-expanded', String(opened));
+        menuToggle.setAttribute('aria-label', opened ? 'Закрыть меню' : 'Открыть меню');
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        nav.classList.remove('nav-open'); menuToggle.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.setAttribute('aria-label', 'Открыть меню');
+      }));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') {
+        nav.classList.remove('nav-open'); menuToggle.classList.remove('is-open'); menuToggle.setAttribute('aria-expanded', 'false');
+      }});
+
+      const dialog = document.getElementById('projectDialog');
+      const dialogTitle = document.getElementById('projectDialogTitle');
+      const dialogText = document.getElementById('projectDialogText');
+      const details = [
+        'В исследовании рассматривается применение искусственного интеллекта в бизнес-процессах и функциях персонала на примере международного банка.',
+        'Проект включает имитационную модель инвестиционного проекта в Excel, использование макросов и анализ чистой приведённой стоимости.',
+        'В проектировании баз данных использовались ER-модели, JSON-схемы и запросы в Microsoft Access.'
+      ];
+      document.querySelectorAll('.card-btn').forEach((btn, i) => btn.addEventListener('click', e => {
+        e.preventDefault(); const card = btn.closest('.card');
+        dialogTitle.textContent = card.querySelector('h3').textContent; dialogText.textContent = details[i] || card.querySelector('p').textContent;
+        dialog.showModal();
+      }));
+      document.getElementById('projectDialogClose').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+    })();
+  </script>
+
+  <!-- Интерактивный помощник: дополнительный элемент, исходные секции не изменены -->
+  <div class="site-helper" id="siteHelper">
+    <button class="helper-launch" id="helperLaunch" aria-label="Открыть гид" aria-expanded="false">
+      <span class="helper-face" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Сияющая звёздочка">
+<defs><linearGradient id="guideGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffce6"/><stop offset="1" stop-color="#c9ee38"/></linearGradient></defs>
+<path class="guide-petal" d="M24 7 C29 15 33 17 41 16 C33 22 32 27 35 36 C27 31 22 31 14 39 C16 29 13 24 6 21 C15 20 20 16 24 7Z" fill="url(#guideGlow)" stroke="#e2eaa0" stroke-width="1.5" stroke-linejoin="round"/>
+<path class="guide-spark" d="M24 14 L26.5 21.5 34 24 26.5 26.5 24 34 21.5 26.5 14 24 21.5 21.5Z" fill="#fffef0"/>
+<g class="guide-glints"><path class="glint glint-one" d="M38 5v6m-3-3h6" stroke="#e2eaa0" stroke-width="2" stroke-linecap="round"/><path class="glint glint-two" d="M8 28v5m-2.5-2.5h5" stroke="#f8edc9" stroke-width="1.7" stroke-linecap="round"/><circle class="glint glint-three" cx="38" cy="35" r="1.8" fill="#e2eaa0"/></g></svg></span>
+    </button>
+    <section class="helper-panel" id="helperPanel" aria-label="Навигация помощника" hidden>
+      <div class="helper-panel-head"><div><span class="helper-kicker">ВАШ ГИД</span><h3>Привет! ✦</h3></div><button class="helper-close" id="helperClose" aria-label="Закрыть">×</button></div>
+      <p class="helper-intro">Я помогу быстро познакомиться с моим портфолио.</p>
+      <div class="helper-links">
+        <a href="#top" data-helper-link> <span>✧</span><span><b>Обо мне</b><small>Знакомство</small></span><i>↗</i></a>
+        <a href="#achievements" data-helper-link><span>✦</span><span><b>Мои достижения</b><small>Проекты и опыт</small></span><i>↗</i></a>
+        <a href="#tech" data-helper-link><span>⌘</span><span><b>Технологии</b><small>Мой инструментарий</small></span><i>↗</i></a>
+        <a href="#contacts" data-helper-link><span>♡</span><span><b>Контакты</b><small>Связаться со мной</small></span><i>↗</i></a>
+        <button type="button" class="helper-feedback-toggle" id="helperFeedbackToggle"><span class="feedback-icon">✉</span><span><b>Обратная связь</b><small>Оставить пожелание</small></span><i>＋</i></button>
+      </div>
+      <div class="helper-feedback" id="helperFeedback" hidden><label for="helperFeedbackText">Что бы ты хотела/хотел сказать?</label><textarea id="helperFeedbackText" rows="3" placeholder="Напиши идею, отзыв или пожелание..."></textarea><a class="helper-send" id="helperFeedbackSend" href="https://t.me/ttkirrra" target="_blank" rel="noopener">Отправить в Telegram ↗</a><p class="helper-note">Сообщение откроется в Telegram — отправка не происходит автоматически.</p></div>
+      <div class="helper-foot">Рада, что заглянули! <span>♡</span></div>
+    </section>
+  </div>
+  <script>
+  (() => { const launch=document.getElementById('helperLaunch'), panel=document.getElementById('helperPanel'), close=document.getElementById('helperClose');
+    function setOpen(open){panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));launch.classList.toggle('helper-open',open);}
+    launch.addEventListener('click',()=>setOpen(panel.hidden)); close.addEventListener('click',()=>setOpen(false));
+    panel.querySelectorAll('[data-helper-link]').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+    const feedbackToggle=document.getElementById('helperFeedbackToggle'), feedback=document.getElementById('helperFeedback'), feedbackText=document.getElementById('helperFeedbackText'), feedbackSend=document.getElementById('helperFeedbackSend');
+    feedbackToggle.addEventListener('click',()=>{feedback.hidden=!feedback.hidden;feedbackToggle.querySelector('i').textContent=feedback.hidden?'＋':'−';if(!feedback.hidden)feedbackText.focus();});
+    feedbackText.addEventListener('input',()=>{const message=feedbackText.value.trim();feedbackSend.href='https://t.me/ttkirrra?text='+encodeURIComponent('Привет! Отзыв о визитке: '+message);feedbackSend.classList.toggle('disabled',!message);});
+    feedbackSend.addEventListener('click',e=>{if(!feedbackText.value.trim()){e.preventDefault();feedbackText.focus();feedbackText.placeholder='Сначала напиши сообщение :)';}});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+    document.addEventListener('click',e=>{if(!e.target.closest('#siteHelper'))setOpen(false)});
+  })();
+  </script>
+
+</body>
+</html>
